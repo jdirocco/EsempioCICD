@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      DIARIO_FILE: /dati/allenamenti.json
+    volumes:
+      - diario:/dati
+
+volumes:
+  diario:
