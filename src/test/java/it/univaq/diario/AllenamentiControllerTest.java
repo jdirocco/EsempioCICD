@@ -15,6 +15,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 class AllenamentiControllerTest {
+    @org.junit.jupiter.api.io.TempDir
+    static java.nio.file.Path directory;
+
+    @org.springframework.test.context.DynamicPropertySource
+    static void configuraArchivio(org.springframework.test.context.DynamicPropertyRegistry config) {
+        config.add("diario.file", () -> directory.resolve("allenamenti.json").toString());
+    }
+
     @Autowired
     private MockMvc mvc;
 
