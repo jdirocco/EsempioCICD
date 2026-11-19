@@ -1,8 +1,11 @@
 package it.univaq.diario;
 
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
 public class DiarioApp {
     public static void main(String[] args) {
-        Allenamento sessione = new Allenamento("corsa", 30);
-        System.out.println(sessione.tipo() + ": " + sessione.durataMinuti() + " minuti");
+        SpringApplication.run(DiarioApp.class, args);
     }
 }
