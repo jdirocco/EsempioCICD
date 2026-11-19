@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/diario
+      SPRING_DATASOURCE_USERNAME: diario
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Imposta DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: diario
+      POSTGRES_USER: diario
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Imposta DB_PASSWORD}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "diario", "-d", "diario"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - dati-diario:/var/lib/postgresql/data
+
+volumes:
+  dati-diario:

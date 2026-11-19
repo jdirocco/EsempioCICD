@@ -9,6 +9,7 @@ import java.io.UncheckedIOException;
 import java.nio.file.*;
 import java.util.*;
 
+@org.springframework.context.annotation.Profile("!postgres")
 @Repository
 class ArchivioJson implements ArchivioAllenamenti {
     private final Path file;
