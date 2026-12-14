@@ -14,4 +14,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: maven
       - run: ./mvnw -B verify
+      - name: Report dei test
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-test
+          path: target/surefire-reports/
+      - name: JAR del diario
+        uses: actions/upload-artifact@v7
+        with:
+          name: diario-allenamenti-jar
+          path: target/diario-allenamenti.jar
+          retention-days: 7
