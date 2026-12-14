@@ -46,3 +46,15 @@ Conserva la stessa password quando riusi il volume del database. Per la pubblica
 Apri il workflow Pubblica immagine del diario. Dopo il successo, recupera da Docker Hub il tag sha- seguito dallo SHA completo e usa docker pull e docker run sull’immagine. La build assembla un’immagine linux/amd64. Per usare Docker Desktop su Apple Silicon puoi specificare --platform linux/amd64.
 
 **Demo facoltativa.** In Render scegli New → Web Service → Existing Image, inserisci l’immagine pubblica con tag completo, scegli Free e imposta SERVER_PORT=10000. Usa /allenamenti come health check e il profilo JSON predefinito. Il file è effimero; usa dati dimostrativi. Elimina il servizio al termine. In alternativa mostra il Jenkinsfile al tag l3-06-jenkins.
+
+## Fine della prima lezione · Swagger UI
+
+    git switch --detach l1-08-swagger
+    ./mvnw clean verify
+    java -jar target/diario-allenamenti.jar
+
+Apri http://localhost:8080/swagger-ui.html e confronta le operazioni con
+http://localhost:8080/v3/api-docs. Espandi POST /allenamenti, scegli Try it out,
+inserisci {"tipo":"corsa","durataMinuti":30} e premi Execute. Cerca l’id della
+risposta 201 nella GET. Ripeti con durata 0 e confronta la risposta 400 con
+la GET successiva. Il checkpoint Gradle con wrapper è l1-05-gradle-wrapper.
