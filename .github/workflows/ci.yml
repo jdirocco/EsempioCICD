@@ -22,6 +22,12 @@ jobs:
         with:
           name: report-test
           path: target/surefire-reports/
+      - name: Report di copertura
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-copertura
+          path: target/site/jacoco/
       - name: JAR del diario
         uses: actions/upload-artifact@v7
         with:
