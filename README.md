@@ -1,6 +1,59 @@
 # Diario allenamenti
 
-Piccola API Java 21 con Spring Boot. Per compilare, eseguire i test e avviare l’API:
+Piccola API Java 21 con Spring Boot per registrare ed elencare allenamenti.
+
+## Orientarsi nel progetto
+
+Il codice applicativo si trova in [`src/main/java/it/univaq/diario/`](src/main/java/it/univaq/diario/),
+i test in [`src/test/java/it/univaq/diario/`](src/test/java/it/univaq/diario/).
+Per seguire il percorso di una richiesta, leggi i file in questo ordine:
+
+1. **Avvio:** [`DiarioApp.java`](src/main/java/it/univaq/diario/DiarioApp.java)
+   avvia Spring Boot, che individua i componenti dell'applicazione.
+2. **API:** [`AllenamentiController.java`](src/main/java/it/univaq/diario/AllenamentiController.java)
+   definisce `GET /allenamenti` e `POST /allenamenti`, le risposte HTTP e le
+   annotazioni usate da Swagger.
+3. **Modello e regole:** [`Allenamento.java`](src/main/java/it/univaq/diario/Allenamento.java)
+   rappresenta i dati da registrare e rifiuta durate non positive;
+   [`Sessione.java`](src/main/java/it/univaq/diario/Sessione.java) rappresenta
+   una sessione salvata, con il suo identificativo.
+4. **Persistenza:** [`ArchivioAllenamenti.java`](src/main/java/it/univaq/diario/ArchivioAllenamenti.java)
+   è l'interfaccia usata dal controller. La sua implementazione predefinita,
+   [`ArchivioJson.java`](src/main/java/it/univaq/diario/ArchivioJson.java),
+   legge e scrive un file JSON. Con il profilo `postgres` viene invece usato
+   [`ArchivioPostgres.java`](src/main/java/it/univaq/diario/ArchivioPostgres.java),
+   che crea la tabella e accede al database tramite JDBC.
+5. **Test:** [`AllenamentoTest.java`](src/test/java/it/univaq/diario/AllenamentoTest.java)
+   verifica la regola sulla durata;
+   [`ArchivioJsonTest.java`](src/test/java/it/univaq/diario/ArchivioJsonTest.java)
+   verifica il salvataggio e la riapertura del file;
+   [`AllenamentiControllerTest.java`](src/test/java/it/univaq/diario/AllenamentiControllerTest.java)
+   prova le richieste HTTP con MockMvc.
+
+Per esempio, una POST attraversa il controller, costruisce un `Allenamento` e,
+se la durata è valida, chiama `salva` sull'archivio. L'archivio restituisce una
+`Sessione` con id, che il controller invia come risposta HTTP 201. Una durata
+non valida produce invece HTTP 400. La GET chiede all'archivio l'elenco delle
+sessioni.
+
+### Altri file utili
+
+| Percorso | A cosa serve |
+| --- | --- |
+| [`pom.xml`](pom.xml) | Versione di Java, dipendenze e configurazione Maven. |
+| [`mvnw`](mvnw), [`mvnw.cmd`](mvnw.cmd) | Maven Wrapper per eseguire il progetto senza installare Maven separatamente. |
+| [`application.properties`](src/main/resources/application.properties) | Configurazione generale di Spring Boot. |
+| [`Dockerfile`](Dockerfile) | Crea l'immagine a partire dal JAR già compilato in `target/`. |
+| [`compose.yaml`](compose.yaml) | Avvia l'API con un volume per l'archivio JSON. |
+| [`compose.postgres.yaml`](compose.postgres.yaml) | Avvia API e PostgreSQL, attivando il profilo `postgres`. |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Esegue build e test nelle pull request e sui push a `main`. |
+| [`.github/workflows/dockerhub.yml`](.github/workflows/dockerhub.yml) | Compila, verifica e pubblica l'immagine Docker nelle condizioni configurate. |
+| [`Jenkinsfile`](Jenkinsfile) | Esempio di pipeline Jenkins per build e test. |
+
+## Compilare e provare l'API
+
+Servono Java 21 e una connessione per scaricare le dipendenze Maven al primo
+utilizzo. Dalla radice del progetto:
 
 ```sh
 ./mvnw verify
