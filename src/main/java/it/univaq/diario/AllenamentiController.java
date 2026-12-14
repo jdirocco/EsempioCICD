@@ -1,5 +1,8 @@
 package it.univaq.diario;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,11 +23,16 @@ class AllenamentiController {
         this.archivio = archivio;
     }
 
+    @Operation(summary = "Elenca gli allenamenti")
     @GetMapping
     List<Sessione> elenco() {
         return archivio.elenco();
     }
 
+    @Operation(summary = "Registra un allenamento")
+    @ApiResponse(responseCode = "201", description = "Allenamento registrato")
+    @ApiResponse(responseCode = "400", description = "Durata non valida o richiesta malformata",
+        content = @io.swagger.v3.oas.annotations.media.Content)
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     Sessione registra(@RequestBody Richiesta richiesta) {
@@ -37,6 +45,9 @@ class AllenamentiController {
         return archivio.salva(allenamento);
     }
 
-    record Richiesta(String tipo, int durataMinuti) {
+    record Richiesta(
+        @Schema(example = "corsa") String tipo,
+        @Schema(example = "30", minimum = "1") int durataMinuti
+    ) {
     }
 }
