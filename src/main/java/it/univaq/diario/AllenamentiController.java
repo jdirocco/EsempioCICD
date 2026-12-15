@@ -29,6 +29,12 @@ class AllenamentiController {
         return archivio.elenco();
     }
 
+    @Operation(summary = "Riepiloga i minuti per tipo di allenamento")
+    @GetMapping("/riepilogo")
+    Riepilogo riepilogo() {
+        return Riepilogo.di(archivio.elenco());
+    }
+
     @Operation(summary = "Registra un allenamento")
     @ApiResponse(responseCode = "201", description = "Allenamento registrato")
     @ApiResponse(responseCode = "400", description = "Durata non valida o richiesta malformata",
