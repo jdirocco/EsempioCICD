@@ -51,4 +51,12 @@ class AllenamentiControllerTest {
                     """))
             .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void espostoIlRiepilogo() throws Exception {
+        mvc.perform(get("/allenamenti/riepilogo"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.sessioni").isNumber())
+            .andExpect(jsonPath("$.minutiTotali").isNumber());
+    }
 }
